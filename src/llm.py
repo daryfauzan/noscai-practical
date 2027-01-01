@@ -15,7 +15,7 @@ def create_info_extractor(model: BaseChatModel):
 
     async def extract_info(payload: Note) -> Output:
         messages = [
-            SystemMessage(content=INSTRUCTION),
+            SystemMessage(content=INSTRUCTION.format(language=payload.language)),
             HumanMessage(content=payload.text),
         ]
 
