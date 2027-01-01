@@ -26,3 +26,11 @@ After setup is complete, run:
 ```
 
 This will execute the evaluation script.
+
+## Decision Log
+
+- **What I built first:** The happy path — a working information extraction pipeline using structured LLM output.
+- **Biggest tradeoff:** Kept error handling simple, relying on structured output validation and a limited retry mechanism (2 attempts) instead of implementing more elaborate recovery strategies.
+- **AI tools – helped:** Accelerated development and helped explore implementation approaches.
+- **AI tools – fell short:** Often too verbose and made too many assumptions. Writing the code directly was sometimes faster than explaining every constraint through prompts, given the limited time box.
+- **What to improve:** The fallback mechanism to handle persistent parsing and validation failures more gracefully.
