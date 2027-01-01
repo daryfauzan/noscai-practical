@@ -1,17 +1,21 @@
+import asyncio
 import os
 from pathlib import Path
 
-from loader import (
-    read_file,
-)
+from llm import create_info_extractor
+from loader import load_model, read_file
 
 
-def main():
+async def main():
     file_path = Path(os.getenv("FILE_PATH", "../data/clinical_notes.json"))
     notes = read_file(file_path)
+    model = load_model()
 
-    print(*[note.model_dump_json(indent=2) for note in notes], sep="\n\n")
+    extract_info = create_info_extractor(model)
+
+    sample = await extract_info(notes[0])
+    print(sample.model_dump_json(indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
